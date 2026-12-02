@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Enterprise AI practices, technology enablers and Red Hat-aligned solutions.">
+  <title>Enterprise AI Practices Playbook</title>
+  <style>
+    :root { --red:#ee0000; --red-dark:#a30000; --ink:#151515; --charcoal:#242424; --muted:#6a6e73; --line:#d2d2d2; --paper:#fff; --soft:#f5f5f5; --soft-red:#fce8e8; --blue:#0066cc; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height:1.55; }
+    a { color:inherit; }
+    .topbar { height:6px; background:var(--red); }
+    header { border-bottom:1px solid var(--line); background:#fff; position:sticky; top:0; z-index:5; }
+    .nav { max-width:1240px; margin:0 auto; min-height:64px; padding:0 28px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { font-weight:800; letter-spacing:-.04em; font-size:1.1rem; display:flex; align-items:center; gap:14px; }
+    .red-hat-logo { display:block; width:108px; height:auto; }
+    .brand-label { border-left:1px solid var(--line); padding-left:14px; white-space:nowrap; }
+    .nav a { text-decoration:none; font-size:.9rem; font-weight:650; color:#414141; }
+    .nav a:hover { color:var(--red); }
+    .hero { background:var(--charcoal); color:#fff; }
+    .hero-inner { max-width:1240px; margin:0 auto; padding:84px 28px 78px; }
+    .eyebrow { color:#fff; display:inline-flex; align-items:center; gap:8px; padding:6px 10px; background:var(--red); font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.09em; }
+    h1 { font-size:clamp(2.5rem,6vw,5.5rem); line-height:.95; letter-spacing:-.065em; margin:20px 0 20px; max-width:850px; }
+    .hero p { font-size:1.15rem; max-width:700px; color:#e0e0e0; margin:0; }
+    main { max-width:1240px; padding:54px 28px 90px; margin:0 auto; }
+    .intro { display:grid; grid-template-columns:1fr 1.5fr; gap:48px; border-bottom:1px solid var(--line); padding-bottom:46px; margin-bottom:38px; }
+    h2 { font-size:clamp(1.8rem,3vw,3rem); line-height:1.05; letter-spacing:-.045em; margin:0; }
+    .intro p { margin:0; font-size:1.06rem; }
+    .controls { display:grid; grid-template-columns:1fr auto; gap:22px; align-items:center; margin:0 0 28px; }
+    .search { min-height:48px; width:100%; padding:0 15px; border:1px solid #8a8d90; border-radius:0; font:inherit; font-size:1rem; }
+    .search:focus { outline:3px solid #b8d6f5; outline-offset:2px; border-color:var(--blue); }
+    .filters { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
+    .filter { border:1px solid #8a8d90; color:#303030; background:#fff; padding:7px 11px; font:inherit; font-size:.86rem; font-weight:650; cursor:pointer; }
+    .filter:hover, .filter.active { color:#fff; border-color:var(--charcoal); background:var(--charcoal); }
+    .count { color:var(--muted); margin:0 0 20px; font-size:.9rem; }
+    .local-data { display:flex; align-items:center; justify-content:space-between; gap:20px; margin:0 0 20px; padding:18px 20px; border-left:5px solid var(--red); background:var(--soft-red); }
+    .local-data p { margin:0; font-size:.92rem; }
+    .file-button { display:inline-flex; align-items:center; min-height:40px; padding:8px 13px; color:#fff; background:var(--charcoal); cursor:pointer; font-size:.88rem; font-weight:750; white-space:nowrap; }
+    .file-button:hover { background:var(--red-dark); }
+    .file-button input { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }
+    .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .card { border:1px solid var(--line); display:flex; flex-direction:column; min-height:100%; background:#fff; }
+    .card[hidden] { display:none; }
+    .card-head { padding:24px 24px 20px; border-top:5px solid var(--area-colour); }
+    .card-meta { display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--muted); font-size:.78rem; font-weight:750; letter-spacing:.075em; text-transform:uppercase; }
+    .number { color:var(--red); font-size:1rem; }
+    .card h3 { font-size:1.43rem; letter-spacing:-.035em; line-height:1.1; margin:14px 0 0; }
+    .card-body { padding:0 24px 24px; display:flex; flex:1; flex-direction:column; }
+    .card p { margin:0; font-size:.96rem; }
+    .details { border-top:1px solid var(--line); margin-top:22px; padding-top:14px; }
+    .details summary { cursor:pointer; font-size:.9rem; font-weight:750; color:#303030; list-style-position:inside; }
+    .details summary:hover { color:var(--red); }
+    .details-grid { margin-top:15px; display:grid; gap:14px; }
+    .details-grid div { display:grid; gap:4px; }
+    .label { font-size:.7rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+    .value { font-size:.9rem; }
+    .related { margin-top:auto; padding-top:22px; font-size:.9rem; }
+    .related a { color:var(--red-dark); font-weight:750; text-decoration-thickness:1px; text-underline-offset:3px; }
+    .empty { grid-column:1/-1; padding:42px 0; color:var(--muted); border-top:1px solid var(--line); }
+    .framework { margin:0 0 38px; background:var(--soft); border-left:8px solid var(--red); padding:34px; display:grid; grid-template-columns:1fr 2fr; gap:34px; align-items:center; }
+    .framework-diagram { display:block; width:100%; height:auto; }
+    .framework-diagram .link { fill:none; stroke:#8a8d90; stroke-width:2; marker-end:url(#arrow); }
+    .framework-diagram .node { fill:#fff; stroke:#d2d2d2; stroke-width:1.5; }
+    .framework-diagram .core { fill:#151515; stroke:#151515; }
+    .framework-diagram .node-label { fill:#151515; font:700 14px Inter,ui-sans-serif,system-ui,sans-serif; text-anchor:middle; }
+    .framework-diagram .core-label { fill:#fff; font:800 16px Inter,ui-sans-serif,system-ui,sans-serif; text-anchor:middle; }
+    .framework-diagram .node-detail { fill:#6a6e73; font:500 11px Inter,ui-sans-serif,system-ui,sans-serif; text-anchor:middle; }
+    footer { background:var(--ink); color:#fff; padding:26px 28px; }
+    .footer-inner { max-width:1240px; margin:auto; display:flex; justify-content:space-between; gap:20px; color:#c7c7c7; font-size:.86rem; }
+    .license-notice { max-width:1240px; margin:12px auto 0; color:#a3a3a3; font-size:.78rem; }
+    .license-notice a { color:#fff; text-underline-offset:3px; }
+    @media (max-width:800px) { .nav { padding:0 20px; } .nav nav { display:none; } .hero-inner,.intro,.framework { grid-template-columns:1fr; gap:28px; padding-left:20px; padding-right:20px; } .hero-inner { padding-top:58px; padding-bottom:58px; } main { padding-left:20px; padding-right:20px; } .controls { grid-template-columns:1fr; } .filters { justify-content:flex-start; } .local-data { align-items:flex-start; flex-direction:column; } .cards { grid-template-columns:1fr; } .footer-inner { flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <div class="topbar"></div>
+  <header><div class="nav"><a class="brand" href="#top" aria-label="Enterprise AI Practices Playbook home"><img class="red-hat-logo" src="assets/red-hat-logo.svg" alt="Red Hat"><span class="brand-label">Enterprise AI practices</span></a><nav><a href="#playbook">Playbook</a>&nbsp;&nbsp;&nbsp;<a href="#how-to-use">How to use</a></nav></div></header>
+  <section class="hero" id="top"><div class="hero-inner"><div><span class="eyebrow">Enterprise AI</span><h1>Practices that make AI work at scale.</h1><p>A structured guide to the data, model, platform, hardware, and security practices required to deliver reliable AI capabilities across the enterprise.</p></div></div></section>
+  <main>
+    <section class="intro" id="playbook"><h2>A practical decision guide</h2><p>Each practice clarifies the outcome to pursue, the downside of leaving it unaddressed, and the technologies and Red Hat-aligned solutions that can help make it operational. Use the filters to focus on a domain, or search for a specific technology, topic, or solution.</p></section>
+    <section class="framework" id="how-to-use"><h2>Use this as a connected system</h2><svg class="framework-diagram" viewBox="0 0 720 270" role="img" aria-labelledby="diagram-title diagram-description"><title id="diagram-title">Connected enterprise AI practices</title><desc id="diagram-description">Data and feedback, evaluation and observability, platform and governance, infrastructure and capacity, and security and guardrails all connect to dependable enterprise AI.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8a8d90"/></marker></defs><path class="link" d="M220 66 C278 77 302 94 335 112"/><path class="link" d="M500 66 C448 77 423 94 388 112"/><path class="link" d="M220 205 C277 194 304 177 335 157"/><path class="link" d="M500 205 C447 194 421 177 388 157"/><rect class="node" x="30" y="28" width="190" height="76" rx="2"/><text class="node-label" x="125" y="60">Data &amp; feedback</text><text class="node-detail" x="125" y="82">Ingestion · lifecycle · insight</text><rect class="node" x="500" y="28" width="190" height="76" rx="2"/><text class="node-label" x="595" y="60">Evaluation &amp; observability</text><text class="node-detail" x="595" y="82">Quality · telemetry · improvement</text><rect class="core" x="270" y="101" width="180" height="70" rx="2"/><text class="core-label" x="360" y="132">Dependable</text><text class="core-label" x="360" y="152">enterprise AI</text><rect class="node" x="30" y="166" width="190" height="76" rx="2"/><text class="node-label" x="125" y="198">Platform &amp; governance</text><text class="node-detail" x="125" y="220">Automation · registries · control</text><rect class="node" x="500" y="166" width="190" height="76" rx="2"/><text class="node-label" x="595" y="193">Infrastructure &amp; security</text><text class="node-detail" x="595" y="215">Capacity · service levels · guardrails</text></svg></section>
+    <section aria-labelledby="practice-list-title"><h2 id="practice-list-title" style="position:absolute;left:-9999px">Practice list</h2><div class="controls"><input class="search" id="search" type="search" placeholder="Search practices, technologies, or solutions" aria-label="Search practices, technologies, or solutions"><div class="filters" id="filters" aria-label="Filter practices by area"></div></div><div class="local-data" id="local-data" hidden><p><strong>Local file mode.</strong> To use the downloaded page directly, choose <code>data/practices.json</code> from the extracted source folder.</p><label class="file-button">Choose practices.json<input id="local-data-input" type="file" accept="application/json,.json"></label></div><p class="count" id="count" aria-live="polite"></p><div class="cards" id="cards"></div></section>
+  </main>
+  <footer><div class="footer-inner"><span>Enterprise AI Practices Playbook</span><span>© Red Hat 2026 · Red Hat-aligned visual language · Enterprise AI guidance</span></div><div class="license-notice">This work is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</div></footer>
+  <script>
+    let practices = [];
+    const colours = {Data:'#0066cc',Hardware:'#f4c145',Model:'#6753ac',Platform:'#3a9d5d',Security:'#c9190b'};
+    const cards = document.getElementById('cards'); const count = document.getElementById('count'); const search = document.getElementById('search'); const filters = document.getElementById('filters'); const localData = document.getElementById('local-data'); const localDataInput = document.getElementById('local-data-input'); let activeArea='All';
+    function esc(v){return v.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+    function render(){ const query=search.value.trim().toLowerCase(); const shown=practices.filter(p=>(activeArea==='All'||p.area===activeArea)&&[p.title,p.technology,p.solution,p.description,p.area].join(' ').toLowerCase().includes(query)); count.textContent=`Showing ${shown.length} of ${practices.length} practices`; cards.innerHTML=shown.length?shown.map(p=>`<article class="card" id="practice-${p.id}" style="--area-colour:${colours[p.area]}"><div class="card-head"><div class="card-meta"><span>${esc(p.area)}</span><span class="number">${String(p.id).padStart(2,'0')}</span></div><h3>${esc(p.title)}</h3></div><div class="card-body"><p>${esc(p.description)}</p><details class="details"><summary>Technology and solution mapping</summary><div class="details-grid"><div><span class="label">Technology</span><span class="value">${esc(p.technology)}</span></div><div><span class="label">Related Red Hat solution</span><span class="value">${esc(p.solution)}</span></div></div></details><div class="related"><span class="label">Related practice</span><br><a href="#practice-${p.relatedId}" data-related="${p.relatedId}">${String(p.relatedId).padStart(2,'0')} · ${esc(p.relatedTitle)}</a></div></div></article>`).join(''):'<p class="empty">No practices match that search. Try a broader term or reset the area filter.</p>'; }
+    function initialiseFilters(){
+      filters.replaceChildren();
+      ['All',...new Set(practices.map(p=>p.area))].forEach(area=>{
+        const button=document.createElement('button');
+        button.className='filter'+(area==='All'?' active':'');
+        button.textContent=area;
+        button.type='button';
+        button.onclick=()=>{
+          activeArea=area;
+          document.querySelectorAll('.filter').forEach(item=>item.classList.toggle('active',item.textContent===area));
+          render();
+        };
+        filters.appendChild(button);
+      });
+    }
+    search.addEventListener('input',render);
+    cards.addEventListener('click',event=>{
+      const link=event.target.closest('[data-related]');
+      if(!link)return;
+      const targetId=Number(link.dataset.related);
+      if(!document.getElementById(`practice-${targetId}`)){
+        activeArea='All';
+        search.value='';
+        document.querySelectorAll('.filter').forEach(item=>item.classList.toggle('active',item.textContent==='All'));
+        render();
+      }
+    });
+    function loadPracticeData(data){
+      if(!Array.isArray(data.practices)||data.practices.length===0)throw new Error('No practice records were returned');
+      const ids=new Set(data.practices.map(practice=>practice.id));
+      if(data.practices.some(practice=>!ids.has(practice.relatedId)))throw new Error('A related practice reference is invalid');
+      practices=data.practices;
+      initialiseFilters();
+      search.disabled=false;
+      localData.hidden=true;
+      render();
+    }
+    function showLoadFailure(error){
+      localData.hidden=false;
+      count.textContent='Practice data could not be loaded.';
+      cards.innerHTML='<p class="empty">Choose the practice data file again, or refresh the page to retry.</p>';
+      console.error('Unable to load practice data',error);
+    }
+    async function loadPractices(){
+      search.disabled=true;
+      localData.hidden=true;
+      if(window.location.protocol==='file:'){
+        localData.hidden=false;
+        count.textContent='Choose the data file to load the practices.';
+        return;
+      }
+      count.textContent='Loading practice data…';
+      try{
+        const response=await fetch('./data/practices.json');
+        if(!response.ok)throw new Error(`Request failed with ${response.status}`);
+        loadPracticeData(await response.json());
+      }catch(error){
+        showLoadFailure(error);
+      }
+    }
+    localDataInput.addEventListener('change',async event=>{
+      const [file]=event.target.files;
+      if(!file)return;
+      try{
+        loadPracticeData(JSON.parse(await file.text()));
+      }catch(error){
+        localData.hidden=false;
+        showLoadFailure(error);
+      }
+    });
+    loadPractices();
+  </script>
+  <!--
+    Enterprise AI Practices Playbook
+    SPDX-License-Identifier: CC-BY-SA-4.0
+    Licensed under Creative Commons Attribution-ShareAlike 4.0 International.
+    See LICENSE in the source distribution.
+  -->
+</body>
+</html>
