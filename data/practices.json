@@ -32,7 +32,8 @@
       "solution": "Agentic Ops",
       "relatedId": 8,
       "relatedTitle": "Record metadata for tracking and governance",
-      "description": "Instrument the full AI path: user request, retrieval, tool calls, model response, latency, cost, errors, safety events, and business outcome where appropriate. End-to-end observability enables incident diagnosis, capacity planning, quality analysis, and accountability across distributed agentic workflows. Without sufficient telemetry, production support becomes guesswork, bottlenecks remain hidden, and governance evidence is incomplete. OpenTelemetry provides a vendor-neutral tracing and metrics foundation; platform observability provides operational dashboards and alerting; and MLflow correlates operational signals with models, prompts, and experiments."
+      "description": "Instrument the full AI path: user request, retrieval, tool calls, model response, latency, cost, errors, safety events, and business outcome where appropriate. End-to-end observability enables incident diagnosis, capacity planning, quality analysis, and accountability across distributed agentic workflows. Without sufficient telemetry, production support becomes guesswork, bottlenecks remain hidden, and governance evidence is incomplete. OpenTelemetry provides a vendor-neutral tracing and metrics foundation; platform observability provides operational dashboards and alerting; and MLflow correlates operational signals with models, prompts, and experiments.",
+      "solutionarea": "Agentic Ops"
     },
     {
       "id": 4,
