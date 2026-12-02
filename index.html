@@ -32,8 +32,8 @@
     .search { min-height:48px; width:100%; padding:0 15px; border:1px solid #8a8d90; border-radius:0; font:inherit; font-size:1rem; }
     .search:focus { outline:3px solid #b8d6f5; outline-offset:2px; border-color:var(--blue); }
     .filters { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
-    .filter { border:1px solid #8a8d90; color:#303030; background:#fff; padding:7px 11px; font:inherit; font-size:.86rem; font-weight:650; cursor:pointer; }
-    .filter:hover, .filter.active { color:#fff; border-color:var(--charcoal); background:var(--charcoal); }
+    .filter { border:1px solid #8a8d90; border-top:4px solid var(--area-colour,#8a8d90); color:#303030; background:#fff; padding:4px 11px 7px; font:inherit; font-size:.86rem; font-weight:650; cursor:pointer; }
+    .filter:hover, .filter.active { color:var(--area-text,#fff); border-color:var(--area-colour,var(--charcoal)); background:var(--area-colour,var(--charcoal)); }
     .count { color:var(--muted); margin:0 0 20px; font-size:.9rem; }
     .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
     .card { border:1px solid var(--line); display:flex; flex-direction:column; min-height:100%; background:#fff; }
@@ -84,12 +84,15 @@
     const colours = {Data:'#0066cc',Hardware:'#f4c145',Model:'#6753ac',Platform:'#3a9d5d',Security:'#c9190b'};
     const cards = document.getElementById('cards'); const count = document.getElementById('count'); const search = document.getElementById('search'); const filters = document.getElementById('filters'); let activeArea='All';
     function esc(v){return v.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-    function render(){ const query=search.value.trim().toLowerCase(); const shown=practices.filter(p=>(activeArea==='All'||p.area===activeArea)&&[p.title,p.technology,p.solution,p.description,p.area].join(' ').toLowerCase().includes(query)); count.textContent=`Showing ${shown.length} of ${practices.length} practices`; cards.innerHTML=shown.length?shown.map(p=>`<article class="card" id="practice-${p.id}" style="--area-colour:${colours[p.area]}"><div class="card-head"><div class="card-meta"><span>${esc(p.area)}</span><span class="number">${String(p.id).padStart(2,'0')}</span></div><h3>${esc(p.title)}</h3></div><div class="card-body"><p>${esc(p.description)}</p><details class="details"><summary>Technology and solution mapping</summary><div class="details-grid"><div><span class="label">Technology</span><span class="value">${esc(p.technology)}</span></div><div><span class="label">Red Hat Consulting Solution Area</span><span class="value">${esc(p.solutionarea||'')}</span></div></div></details><div class="related"><span class="label">Related practice</span><br><a href="#practice-${p.relatedId}" data-related="${p.relatedId}">${String(p.relatedId).padStart(2,'0')} · ${esc(p.relatedTitle)}</a></div></div></article>`).join(''):'<p class="empty">No practices match that search. Try a broader term or reset the area filter.</p>'; }
+    function textOn(hex){ const n=parseInt(hex.slice(1),16); return (0.299*(n>>16&255)+0.587*(n>>8&255)+0.114*(n&255))>160?'#151515':'#fff'; }
+    function render(){ const query=search.value.trim().toLowerCase(); const shown=practices.filter(p=>(activeArea==='All'||p.area===activeArea)&&[p.title,p.technology,p.solutionarea,p.description,p.area].join(' ').toLowerCase().includes(query)); count.textContent=`Showing ${shown.length} of ${practices.length} practices`; cards.innerHTML=shown.length?shown.map(p=>`<article class="card" id="practice-${p.id}" style="--area-colour:${colours[p.area]}"><div class="card-head"><div class="card-meta"><span>${esc(p.area)}</span><span class="number">${String(p.id).padStart(2,'0')}</span></div><h3>${esc(p.title)}</h3></div><div class="card-body"><p>${esc(p.description)}</p><details class="details"><summary>Technology and solution mapping</summary><div class="details-grid"><div><span class="label">Technology</span><span class="value">${esc(p.technology)}</span></div><div><span class="label">Red Hat Consulting Solution Area</span><span class="value">${esc(p.solutionarea||'')}</span></div></div></details><div class="related"><span class="label">Related practice</span><br><a href="#practice-${p.relatedId}" data-related="${p.relatedId}">${String(p.relatedId).padStart(2,'0')} · ${esc(p.relatedTitle)}</a></div></div></article>`).join(''):'<p class="empty">No practices match that search. Try a broader term or reset the area filter.</p>'; }
     function initialiseFilters(){
       filters.replaceChildren();
       ['All',...new Set(practices.map(p=>p.area))].forEach(area=>{
         const button=document.createElement('button');
         button.className='filter'+(area==='All'?' active':'');
+        const colour=colours[area];
+        if(colour){ button.style.setProperty('--area-colour',colour); button.style.setProperty('--area-text',textOn(colour)); }
         button.textContent=area;
         button.type='button';
         button.onclick=()=>{
