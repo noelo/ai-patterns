@@ -70,13 +70,18 @@ After editing the JSON, just refresh the browser — no rebuild. (The dev server
 
 ## Writing practice detail pages
 
-Long-form guides for individual practices live in `details/`, named `<practice number>-<slug>.html` (for example `details/30-multi-tenancy.html`). A practice card links to its page when the practice's `details_link` field is set in `data/practices.json`.
+Long-form guides for individual practices live in `details/`, named `<practice number>-<slug>.html` (for example `details/30-multi-tenancy-new.html`). A practice card links to its page when the practice's `details_link` field is set in `data/practices.json`.
 
 When adding a new page:
 
 - Follow the heading structure in [`details/practice-detail-structure.md`](details/practice-detail-structure.md) — it defines each section and what it should cover, from *What it is* through *Related practices*.
 - [`details/Example-30-multi-tenancy-new.md`](details/Example-30-multi-tenancy-new.md) is a working example, written for practice 30.
-- Reuse the same header as the index (red topbar, sticky white header, brand linking to `../index.html`) so every page shares the same navigation, and give the page a way back to the playbook.
+- Put relevant information, documentation links into these practice details but don't turn it into a book chapter. The intention is to provide information relevant to the reader but not to replace formal documentation. The intention is to be brief but valueable. 
+- Don't worry about formatting or HTML/CSS styling this will happen later.
+
+
+[NOTE] The actual example presented is on the large size so look at that as the maximum amount of content required. 
+
 
 ## Using the site
 
