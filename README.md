@@ -42,9 +42,12 @@ Everything on the cards comes from `data/practices.json`:
   "solutionarea": "Agentic Ops",
   "relatedId": 2,
   "relatedTitle": "Evaluations are production foundations",
-  "description": "..."
+  "description": "...",
+  "details_link": ""
 }
 ```
+
+`details_link` is optional per practice: set it to a page under `details/` (e.g. `details/30-multi-tenancy.html`) and the card shows a link to it; leave it empty (`""`) and no link is rendered.
 
 Rules the app enforces on load:
 
@@ -70,6 +73,7 @@ After editing the JSON, just refresh the browser — no rebuild. (The dev server
 - **Area filters** — the coloured buttons under the search box; colours match the practice card headings. Combine with search.
 - **Related practice** — each card links to a connected practice; if the target is filtered out, the view resets so the link always resolves.
 - **Technology and solution mapping** — expandable section on each card showing the `technology` and `solutionarea` fields.
+- **Details link** — cards whose practice has a non-empty `details_link` show a "Read the full practice" link next to the related practice.
 
 ## License
 
