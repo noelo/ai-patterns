@@ -62,13 +62,6 @@
       .hero-note p { margin: 0; color: #c7c7c7; font-size: .96rem; }
 
       .frame { max-width: var(--max); margin: 0 auto; padding: 0 5.5vw; }
-      .practice-map { border-bottom: 1px solid var(--line); background: #fff; }
-      .practice-map .frame { padding-top: 1.25rem; padding-bottom: 1.25rem; }
-      .map-inner { display: flex; align-items: baseline; gap: 1.1rem; }
-      .map-label { color: var(--grey-700); font-size: .77rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
-      .map-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
-      .map-links a { color: var(--grey-700); font-size: .88rem; font-weight: 650; text-decoration: none; }
-      .map-links a:hover, .map-links a.active { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
 
       main { padding: 4.8rem 0 0; }
       .layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
@@ -156,8 +149,6 @@
       }
       @media (max-width: 620px) {
         .hero { padding-top: 3rem; }
-        .map-inner { display: block; }
-        .map-links { margin-top: .55rem; }
         main { padding-top: 3rem; }
         .two-col { grid-template-columns: 1fr; }
         .tech-table { display: block; overflow-x: auto; }
@@ -171,7 +162,6 @@
     <header>
       <div class="nav">
         <a class="brand" href="../index.html" aria-label="Enterprise AI Practices Playbook home"><img class="red-hat-logo" src="../assets/red-hat-logo.svg" alt="Red Hat"><span class="brand-label">Enterprise AI practices</span></a>
-        <nav aria-label="Page navigation"><a href="../index.html">Playbook</a>&nbsp;&nbsp;&nbsp;<a href="#overview">Overview</a>&nbsp;&nbsp;&nbsp;<a href="#principles">Principles</a>&nbsp;&nbsp;&nbsp;<a href="#implementation">Implementation</a>&nbsp;&nbsp;&nbsp;<a href="#technology">Technology</a>&nbsp;&nbsp;&nbsp;<a href="#measure">Measures</a></nav>
       </div>
     </header>
 
@@ -191,25 +181,6 @@
           <strong>The architectural decision</strong>
           <p>Decide the strength and location of the tenant boundary before deciding how infrastructure should be shared.</p>
         </aside>
-      </div>
-    </section>
-
-    <section class="practice-map" aria-label="Detail page sections">
-      <div class="frame">
-        <div class="map-inner">
-          <span class="map-label">Practice detail</span>
-          <nav class="map-links" aria-label="Detail sections">
-            <a href="#overview">What it is</a>
-            <a href="#why">Why it matters</a>
-            <a href="#problem">Problem addressed</a>
-            <a href="#principles">Key principles</a>
-            <a href="#good">What good looks like</a>
-            <a href="#implementation">Implementation</a>
-            <a href="#technology">Technology enablers</a>
-            <a href="#measure">Measures</a>
-            <a href="#related">Related practices</a>
-          </nav>
-        </div>
       </div>
     </section>
 
@@ -423,7 +394,7 @@
     <script>
       (function () {
         const sections = Array.from(document.querySelectorAll('main section.section[id]'));
-        const links = Array.from(document.querySelectorAll('.sidebar a, .nav a, .map-links a')).filter(link => link.hash);
+        const links = Array.from(document.querySelectorAll('.sidebar a, .nav a')).filter(link => link.hash);
         const headerHeight = document.querySelector('header').offsetHeight;
 
         function setActive() {
