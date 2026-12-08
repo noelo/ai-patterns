@@ -47,7 +47,7 @@
       .red-hat-logo { display: block; width: 108px; height: auto; }
       .brand-label { border-left: 1px solid var(--grey-300); padding-left: 14px; white-space: nowrap; }
       .nav a { text-decoration: none; font-size: .9rem; font-weight: 650; color: #414141; }
-      .nav a:hover, .nav a:focus { color: var(--red); }
+      .nav a:hover, .nav a:focus, .nav a.active { color: var(--red); }
 
       .hero { background: var(--charcoal); color: #fff; padding: 5.4rem 5.5vw 4.6rem; }
       .hero-inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(260px, .7fr); gap: 4rem; align-items: end; }
@@ -68,14 +68,14 @@
       .map-label { color: var(--grey-700); font-size: .77rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
       .map-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
       .map-links a { color: var(--grey-700); font-size: .88rem; font-weight: 650; text-decoration: none; }
-      .map-links a:hover { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+      .map-links a:hover, .map-links a.active { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
 
       main { padding: 4.8rem 0 0; }
       .layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
       .sidebar { position: sticky; top: 5rem; padding-top: .3rem; }
       .sidebar-title { display: block; margin-bottom: .75rem; color: var(--grey-700); font-size: .72rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
       .sidebar a { display: block; padding: .42rem 0; color: var(--grey-700); font-size: .9rem; text-decoration: none; }
-      .sidebar a:first-of-type { color: var(--red); font-weight: 750; }
+      .sidebar a.active { color: var(--red); font-weight: 750; }
       .sidebar a:hover { color: var(--red); }
       .content { min-width: 0; }
       .section { padding: 0 0 5rem; scroll-margin-top: 5.5rem; }
@@ -420,5 +420,32 @@
         <p>Preview concept · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
       </div>
     </footer>
+    <script>
+      (function () {
+        const sections = Array.from(document.querySelectorAll('main section.section[id]'));
+        const links = Array.from(document.querySelectorAll('.sidebar a, .nav a, .map-links a')).filter(link => link.hash);
+        const headerHeight = document.querySelector('header').offsetHeight;
+
+        function setActive() {
+          // A section becomes current once its top crosses a line just below the sticky header.
+          const line = headerHeight + 24;
+          let current = sections[0].id;
+          for (const section of sections) {
+            if (section.getBoundingClientRect().top <= line) current = section.id;
+          }
+          const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+          if (atBottom) current = sections[sections.length - 1].id;
+          links.forEach(link => link.classList.toggle('active', link.hash === '#' + current));
+        }
+
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => { setActive(); ticking = false; });
+        }, { passive: true });
+        setActive();
+      })();
+    </script>
   </body>
 </html>
