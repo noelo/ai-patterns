@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A detailed Enterprise AI Practices page for multi-tenancy and tenant isolation.">
+    <title>AI tenant isolation | Enterprise AI Practices</title>
+    <style>
+      :root {
+        --red: #ee0000;
+        --deep-red: #a30000;
+        --ink: #151515;
+        --charcoal: #242424;
+        --grey-900: #1f1f1f;
+        --grey-700: #4d4d4d;
+        --grey-500: #737373;
+        --grey-300: #d2d2d2;
+        --grey-100: #f2f2f2;
+        --paper: #ffffff;
+        --warm: #f8f8f8;
+        --line: #c7c7c7;
+        --success: #3d7317;
+        --max: 1200px;
+        --shadow: 0 12px 34px rgba(21, 21, 21, .10);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: Inter, "Red Hat Text", "Segoe UI", Arial, sans-serif;
+        line-height: 1.55;
+      }
+      a { color: inherit; }
+      .topbar { height: 6px; background: var(--red); }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        border-bottom: 1px solid var(--grey-300);
+        background: #fff;
+      }
+      .nav { max-width: 1240px; margin: 0 auto; min-height: 64px; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+      .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.1rem; display: flex; align-items: center; gap: 14px; }
+      .red-hat-logo { display: block; width: 108px; height: auto; }
+      .brand-label { border-left: 1px solid var(--grey-300); padding-left: 14px; white-space: nowrap; }
+      .nav a { text-decoration: none; font-size: .9rem; font-weight: 650; color: #414141; }
+      .nav a:hover, .nav a:focus { color: var(--red); }
+
+      .hero { background: var(--charcoal); color: #fff; padding: 5.4rem 5.5vw 4.6rem; }
+      .hero-inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(260px, .7fr); gap: 4rem; align-items: end; }
+      .eyebrow { display: inline-block; margin: 0 0 1rem; padding: .34rem .64rem; color: #fff; background: var(--red); font-size: .73rem; font-weight: 800; letter-spacing: .085em; text-transform: uppercase; }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 { max-width: 800px; margin-bottom: 1.2rem; font-size: clamp(3rem, 6.5vw, 5.5rem); line-height: .98; letter-spacing: -.055em; }
+      .lead { max-width: 740px; margin-bottom: 1.6rem; color: #e8e8e8; font-size: clamp(1.08rem, 1.7vw, 1.3rem); line-height: 1.5; }
+      .tag-list, .chips, .related-list { display: flex; flex-wrap: wrap; gap: .55rem; padding: 0; margin: 0; list-style: none; }
+      .tag { border: 1px solid #6d6d6d; padding: .36rem .62rem; color: #f2f2f2; font-size: .8rem; font-weight: 650; }
+      .hero-note { border-left: 3px solid var(--red); padding: .2rem 0 .3rem 1.3rem; }
+      .hero-note strong { display: block; margin-bottom: .5rem; font-size: 1.08rem; }
+      .hero-note p { margin: 0; color: #c7c7c7; font-size: .96rem; }
+
+      .frame { max-width: var(--max); margin: 0 auto; padding: 0 5.5vw; }
+      .practice-map { border-bottom: 1px solid var(--line); background: #fff; }
+      .practice-map .frame { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+      .map-inner { display: flex; align-items: baseline; gap: 1.1rem; }
+      .map-label { color: var(--grey-700); font-size: .77rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+      .map-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
+      .map-links a { color: var(--grey-700); font-size: .88rem; font-weight: 650; text-decoration: none; }
+      .map-links a:hover { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+
+      main { padding: 4.8rem 0 0; }
+      .layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+      .sidebar { position: sticky; top: 5rem; padding-top: .3rem; }
+      .sidebar-title { display: block; margin-bottom: .75rem; color: var(--grey-700); font-size: .72rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+      .sidebar a { display: block; padding: .42rem 0; color: var(--grey-700); font-size: .9rem; text-decoration: none; }
+      .sidebar a:first-of-type { color: var(--red); font-weight: 750; }
+      .sidebar a:hover { color: var(--red); }
+      .content { min-width: 0; }
+      .section { padding: 0 0 5rem; scroll-margin-top: 5.5rem; }
+      .section-rule { width: 38px; height: 5px; margin-bottom: 1.1rem; background: var(--red); }
+      .section-label { margin-bottom: .55rem; color: var(--grey-700); font-size: .76rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+      h2 { max-width: 800px; margin-bottom: 1rem; font-size: clamp(2rem, 3.3vw, 3.15rem); line-height: 1.05; letter-spacing: -.042em; }
+      h3 { margin-bottom: .55rem; font-size: 1.18rem; line-height: 1.18; letter-spacing: -.015em; }
+      .intro { max-width: 770px; font-size: 1.18rem; line-height: 1.6; }
+      .body-copy { max-width: 770px; color: #333; font-size: 1rem; }
+      .body-copy + .body-copy { margin-top: 1rem; }
+      .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem 2.5rem; margin-top: 2rem; }
+      .text-block { padding-top: 1.1rem; border-top: 1px solid var(--line); }
+      .text-block p { margin: 0; color: #454545; }
+
+      .callout { margin: 2rem 0 0; padding: 1.3rem 1.5rem; border-left: 4px solid var(--red); background: var(--grey-100); }
+      .callout strong { display: block; margin-bottom: .25rem; }
+      .callout p { margin: 0; color: #3c3c3c; }
+      .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 2rem; border: 1px solid var(--line); }
+      .principle { min-height: 220px; padding: 1.5rem; border-right: 1px solid var(--line); }
+      .principle:last-child { border-right: 0; }
+      .principle-num { display: block; margin-bottom: 2.4rem; color: var(--red); font-size: .78rem; font-weight: 850; letter-spacing: .08em; }
+      .principle p { margin: 0; color: #424242; }
+
+      .maturity { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .85fr); gap: 2rem; margin-top: 2rem; padding: 2rem; background: var(--grey-900); color: #fff; }
+      .maturity h3 { font-size: 1.55rem; }
+      .maturity p { margin-bottom: 0; color: #d1d1d1; }
+      .maturity-list { margin: 0; padding: 0; list-style: none; }
+      .maturity-list li { position: relative; padding: .72rem 0 .72rem 1.7rem; border-bottom: 1px solid #515151; color: #eee; }
+      .maturity-list li::before { content: ""; position: absolute; left: 0; top: 1.22rem; width: .62rem; height: .35rem; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg); }
+
+      .tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+      .tier { display: flex; flex-direction: column; min-height: 420px; border: 1px solid var(--line); background: #fff; }
+      .tier-top { padding: 1.45rem 1.45rem 1.1rem; border-top: 8px solid var(--grey-500); }
+      .tier:nth-child(2) .tier-top { border-color: var(--red); }
+      .tier:nth-child(3) .tier-top { border-color: var(--ink); }
+      .tier-index { color: var(--grey-700); font-size: .76rem; font-weight: 850; letter-spacing: .1em; }
+      .tier h3 { margin: .65rem 0 .55rem; font-size: 1.45rem; }
+      .tier p { margin: 0; color: #454545; }
+      .tier ul { margin: auto 0 0; padding: 1.25rem 1.45rem; list-style: none; background: var(--warm); }
+      .tier li { position: relative; padding: .45rem 0 .45rem 1rem; font-size: .91rem; line-height: 1.35; }
+      .tier li::before { content: ""; position: absolute; left: 0; top: .9rem; width: 5px; height: 5px; background: var(--red); }
+      .tier-tag { display: inline-block; margin-top: 1rem; color: var(--grey-700); font-size: .71rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+
+      .tech-table { width: 100%; margin-top: 2rem; border-collapse: collapse; font-size: .93rem; }
+      .tech-table caption { padding-bottom: .75rem; color: var(--grey-700); text-align: left; font-size: .83rem; font-weight: 650; }
+      .tech-table th, .tech-table td { padding: 1rem; border: 1px solid var(--line); vertical-align: top; text-align: left; }
+      .tech-table th { background: var(--grey-900); color: #fff; font-size: .8rem; letter-spacing: .04em; }
+      .tech-table td:first-child { width: 21%; font-weight: 750; }
+      .tech-table td:nth-child(2) { color: #424242; }
+      .tech-table td:nth-child(3) { color: var(--grey-700); }
+      .tech-table tr:nth-child(even) td { background: var(--warm); }
+
+      .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+      .metric { padding: 1.25rem; border: 1px solid var(--line); }
+      .metric dt { margin-bottom: .55rem; color: var(--red); font-size: .75rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+      .metric dd { margin: 0; font-size: .96rem; line-height: 1.42; }
+      .related { margin-top: 2rem; padding: 1.75rem; border: 1px solid var(--line); background: var(--warm); }
+      .related h3 { margin-bottom: .35rem; }
+      .related p { margin-bottom: 1rem; color: #494949; }
+      .related-list a { display: inline-block; padding: .45rem .7rem; border: 1px solid #888; background: #fff; font-size: .86rem; font-weight: 650; text-decoration: none; }
+      .related-list a:hover { border-color: var(--red); color: var(--red); }
+      footer { margin-top: 1rem; padding: 3rem 5.5vw; color: #ddd; background: var(--grey-900); font-size: .88rem; }
+      .footer-inner { max-width: var(--max); margin: 0 auto; display: flex; justify-content: space-between; gap: 1rem; }
+      .footer-inner a { color: #fff; }
+
+      @media (max-width: 900px) {
+        .nav { padding: 0 20px; }
+        .nav nav { display: none; }
+        .hero { padding: 4rem 1.4rem 3.4rem; }
+        .hero-inner, .layout, .maturity { grid-template-columns: 1fr; gap: 2rem; }
+        .frame { padding-left: 1.4rem; padding-right: 1.4rem; }
+        .sidebar { position: static; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
+        .sidebar a { display: inline-block; margin-right: .9rem; }
+        .principles, .tier-grid, .metric-grid { grid-template-columns: 1fr; }
+        .principle { min-height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+        .principle:last-child { border-bottom: 0; }
+        .principle-num { margin-bottom: 1rem; }
+      }
+      @media (max-width: 620px) {
+        .hero { padding-top: 3rem; }
+        .map-inner { display: block; }
+        .map-links { margin-top: .55rem; }
+        main { padding-top: 3rem; }
+        .two-col { grid-template-columns: 1fr; }
+        .tech-table { display: block; overflow-x: auto; }
+        .footer-inner { display: block; }
+        .footer-inner p + p { margin-top: 1rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar"></div>
+    <header>
+      <div class="nav">
+        <a class="brand" href="../index.html" aria-label="Enterprise AI Practices Playbook home"><img class="red-hat-logo" src="../assets/red-hat-logo.svg" alt="Red Hat"><span class="brand-label">Enterprise AI practices</span></a>
+        <nav aria-label="Page navigation"><a href="../index.html">Playbook</a>&nbsp;&nbsp;&nbsp;<a href="#overview">Overview</a>&nbsp;&nbsp;&nbsp;<a href="#principles">Principles</a>&nbsp;&nbsp;&nbsp;<a href="#implementation">Implementation</a>&nbsp;&nbsp;&nbsp;<a href="#technology">Technology</a>&nbsp;&nbsp;&nbsp;<a href="#measure">Measures</a></nav>
+      </div>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">Enterprise AI architecture</div>
+          <h1>AI tenant isolation at every layer.</h1>
+          <p class="lead">A practical guide to selecting the right isolation model for multi-tenant inference on Red Hat OpenShift AI—balancing data sovereignty, zero-trust protection and accelerator utilisation.</p>
+          <ul class="tag-list" aria-label="Practice attributes">
+            <li class="tag">Security practice</li>
+            <li class="tag">OpenShift AI</li>
+            <li class="tag">Multi-tenant inference</li>
+          </ul>
+        </div>
+        <aside class="hero-note">
+          <strong>The architectural decision</strong>
+          <p>Decide the strength and location of the tenant boundary before deciding how infrastructure should be shared.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="practice-map" aria-label="Detail page sections">
+      <div class="frame">
+        <div class="map-inner">
+          <span class="map-label">Practice detail</span>
+          <nav class="map-links" aria-label="Detail sections">
+            <a href="#overview">What it is</a>
+            <a href="#why">Why it matters</a>
+            <a href="#problem">Problem addressed</a>
+            <a href="#principles">Key principles</a>
+            <a href="#good">What good looks like</a>
+            <a href="#implementation">Implementation</a>
+            <a href="#technology">Technology enablers</a>
+            <a href="#measure">Measures</a>
+            <a href="#related">Related practices</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <div class="frame layout">
+        <aside class="sidebar" aria-label="On this page">
+          <span class="sidebar-title">On this page</span>
+          <a href="#overview">What it is</a>
+          <a href="#why">Why it matters</a>
+          <a href="#problem">Problem addressed</a>
+          <a href="#principles">Key principles</a>
+          <a href="#good">What good looks like</a>
+          <a href="#implementation">Implementation</a>
+          <a href="#technology">Technology enablers</a>
+          <a href="#measure">Measures</a>
+          <a href="#related">Related practices</a>
+        </aside>
+
+        <div class="content">
+          <section class="section" id="overview">
+            <div class="section-rule"></div>
+            <p class="section-label">What it is</p>
+            <h2>Multi-tenancy is a deliberate design for sharing an AI platform safely.</h2>
+            <p class="intro">Tenant isolation defines which AI infrastructure, data, control-plane, runtime, cache and accelerator resources can be shared—and where a stronger boundary is required. It is not a single setting or namespace; it is an end-to-end architectural choice.</p>
+          </section>
+
+          <section class="section" id="why">
+            <div class="section-rule"></div>
+            <p class="section-label">Why it matters</p>
+            <h2>Sharing creates value only when the boundary matches the trust relationship.</h2>
+            <div class="two-col">
+              <div class="text-block">
+                <h3>Use shared capacity intentionally</h3>
+                <p>Shared accelerators, models and platform services can improve utilisation, speed delivery and reduce operating cost across internal teams.</p>
+              </div>
+              <div class="text-block">
+                <h3>Protect the data and execution boundary</h3>
+                <p>Regulated teams, external customers and untrusted agent workloads may require stronger segmentation, dedicated services or zero-trust controls.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="problem">
+            <div class="section-rule"></div>
+            <p class="section-label">Problem addressed</p>
+            <h2>Logical separation alone does not protect every part of the AI data plane.</h2>
+            <p class="body-copy">Namespaces and role-based access control are essential, but they do not by themselves isolate a running model, a shared host kernel, accelerator memory or a cached prompt prefix. Without an explicit tenant design, teams can inherit noisy-neighbour behaviour, unintended data exposure, unclear usage ownership and inconsistent policy enforcement.</p>
+            <div class="callout">
+              <strong>Design implication</strong>
+              <p>Assess the tenant relationship, risk profile and data sensitivity first; then choose the minimum isolation level that satisfies the required boundary.</p>
+            </div>
+          </section>
+
+          <section class="section" id="principles">
+            <div class="section-rule"></div>
+            <p class="section-label">Key principles</p>
+            <h2>Three principles keep the design coherent across the stack.</h2>
+            <div class="principles">
+              <article class="principle">
+                <span class="principle-num">01</span>
+                <h3>Start with trust</h3>
+                <p>Choose isolation according to who the tenants are, what they can trust and which data or execution paths need protection.</p>
+              </article>
+              <article class="principle">
+                <span class="principle-num">02</span>
+                <h3>Design in layers</h3>
+                <p>Identity, networks, runtimes, caches, scheduling and accelerators must reinforce one another; no single control replaces the rest.</p>
+              </article>
+              <article class="principle">
+                <span class="principle-num">03</span>
+                <h3>Make trade-offs explicit</h3>
+                <p>Higher isolation can improve protection, but changes cost, operational complexity and the efficiency of shared capacity.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="section" id="good">
+            <div class="section-rule"></div>
+            <p class="section-label">What good looks like</p>
+            <h2>A tenant boundary that is visible, enforceable and auditable.</h2>
+            <div class="maturity">
+              <div>
+                <h3>From an assumed boundary to a demonstrated one</h3>
+                <p>A mature service has an explicit isolation tier, tenant-scoped controls at the required stack layers, and operating evidence that the controls behave as designed.</p>
+              </div>
+              <ul class="maturity-list">
+                <li>Each workload has a documented tenant and risk classification.</li>
+                <li>Controls are applied consistently through platform automation.</li>
+                <li>Tenant usage and service health are observable without cross-tenant leakage.</li>
+                <li>Changes to access, quotas and model services are traceable.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="section" id="implementation">
+            <div class="section-rule"></div>
+            <p class="section-label">Implementation considerations</p>
+            <h2>Choose the least complex isolation model that meets the required trust boundary.</h2>
+            <p class="body-copy">The three patterns below are not maturity stages. They are architectural choices: each may be appropriate for a different population of users, workloads or data classifications on the same enterprise platform.</p>
+            <div class="tier-grid">
+              <article class="tier">
+                <div class="tier-top">
+                  <span class="tier-index">01 · Soft multi-tenancy</span>
+                  <h3>Share the platform; scope every tenant.</h3>
+                  <p>For trusted internal teams operating under central governance, where logical separation is sufficient.</p>
+                  <span class="tier-tag">Trusted internal workloads</span>
+                </div>
+                <ul>
+                  <li>Namespaces and RBAC scope resources and workbenches.</li>
+                  <li>Network policy, SELinux and restricted workloads limit blast radius.</li>
+                  <li>Fair-share quotas make shared capacity predictable.</li>
+                  <li>Tenant-aware cache keys prevent accidental cache sharing.</li>
+                </ul>
+              </article>
+              <article class="tier">
+                <div class="tier-top">
+                  <span class="tier-index">02 · Medium multi-tenancy</span>
+                  <h3>Harden the data plane and runtime.</h3>
+                  <p>For regulated business units, sensitive workloads and untrusted agent code on a shared control plane.</p>
+                  <span class="tier-tag">Regulated teams and untrusted agents</span>
+                </div>
+                <ul>
+                  <li>User-defined networks segment tenant traffic.</li>
+                  <li>Sandboxed containers introduce an isolated guest kernel.</li>
+                  <li>Dedicated serving and KV cache pools reduce interference.</li>
+                  <li>MIG partitions strengthen GPU memory and cache separation.</li>
+                </ul>
+              </article>
+              <article class="tier">
+                <div class="tier-top">
+                  <span class="tier-index">03 · Hard multi-tenancy</span>
+                  <h3>Prove the boundary with zero trust.</h3>
+                  <p>For competing organisations, sovereign AI and strict regulatory regimes where the platform itself is not trusted.</p>
+                  <span class="tier-tag">External tenants and sovereign workloads</span>
+                </div>
+                <ul>
+                  <li>Hosted control planes separate API servers, identity and policy.</li>
+                  <li>Confidential containers protect CPU memory and offloaded cache.</li>
+                  <li>Confidential GPUs extend protection to accelerator memory.</li>
+                  <li>Tenant-owned attestation validates the environment before releasing keys.</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <section class="section" id="technology">
+            <div class="section-rule"></div>
+            <p class="section-label">Technology enablers</p>
+            <h2>Apply complementary controls at each layer of the inference stack.</h2>
+            <p class="body-copy">The technology choice should follow the selected tenant boundary. The same platform can support different isolation patterns, provided that the controls remain coherent from the gateway to the GPU.</p>
+            <table class="tech-table">
+              <caption>Representative controls and their role in a multi-tenant architecture.</caption>
+              <thead>
+                <tr><th>Stack layer</th><th>Role in tenant isolation</th><th>Example enablers</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>AI gateway</td><td>Applies tenant identity, authentication, subscriptions, quotas and access policy before requests reach a model.</td><td>Models as a Service, AI gateway, OIDC, scoped API keys</td></tr>
+                <tr><td>Distributed inference</td><td>Routes requests, controls priority and keeps serving pools appropriately separated.</td><td>llm-d, semantic routing, priority queues, service mesh mTLS</td></tr>
+                <tr><td>Runtime and cache</td><td>Contains model execution and prevents cache or offload behaviour from crossing the intended boundary.</td><td>vLLM, KServe, tenant-specific cache keys, dedicated cache pools</td></tr>
+                <tr><td>Scheduling</td><td>Allocates capacity fairly and prevents one tenant from exhausting shared accelerators.</td><td>Kueue, Dynamic Resource Allocation, quotas, dedicated claims</td></tr>
+                <tr><td>Platform and host</td><td>Scopes workloads, network paths and host-level privileges.</td><td>OpenShift namespaces, RBAC, NetworkPolicy, SELinux, sandboxed containers</td></tr>
+                <tr><td>GPU and accelerator</td><td>Sets the strength of hardware memory and execution separation.</td><td>GPU Operator, MIG, whole-GPU claims, confidential GPUs</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="section" id="measure">
+            <div class="section-rule"></div>
+            <p class="section-label">How to measure success</p>
+            <h2>Measure both isolation effectiveness and the cost of achieving it.</h2>
+            <dl class="metric-grid">
+              <div class="metric"><dt>Policy adherence</dt><dd>Number and severity of cross-tenant access or network-policy violations.</dd></div>
+              <div class="metric"><dt>Service experience</dt><dd>Tenant-scoped latency, availability, queue time and error-rate objectives.</dd></div>
+              <div class="metric"><dt>Capacity fairness</dt><dd>Quota compliance, wait time and noisy-neighbour incidents across tenants.</dd></div>
+              <div class="metric"><dt>Usage attribution</dt><dd>Completeness and accuracy of tenant-level token, GPU and storage consumption records.</dd></div>
+              <div class="metric"><dt>Operational evidence</dt><dd>Coverage of auditable identity, configuration and access-change records.</dd></div>
+              <div class="metric"><dt>Cost-to-boundary</dt><dd>Cost and utilisation impact of each isolation tier, reviewed against the associated risk.</dd></div>
+            </dl>
+          </section>
+
+          <section class="section" id="related">
+            <div class="section-rule"></div>
+            <p class="section-label">Related practices</p>
+            <h2>Multi-tenancy is a connected system, not a standalone platform feature.</h2>
+            <div class="related">
+              <h3>Continue the architecture conversation</h3>
+              <p>These practices supply adjacent controls, operational evidence or shared-capacity decisions that shape a tenant isolation design.</p>
+              <ul class="related-list">
+                <li><a href="#related">Models as a Service</a></li>
+                <li><a href="#related">Run agents securely</a></li>
+                <li><a href="#related">Secure by default</a></li>
+                <li><a href="#related">Partition GPUs to suit the job size</a></li>
+                <li><a href="#related">Treat GPUs as a sharable resource</a></li>
+                <li><a href="#related">KV caching is a savings multiplier</a></li>
+                <li><a href="#related">Observe everything</a></li>
+                <li><a href="#related">Cost management and chargeback</a></li>
+                <li><a href="#related">Governance and compliance</a></li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <p>Enterprise AI Practices Playbook © Red Hat 2026</p>
+        <p>Preview concept · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
