@@ -25,6 +25,7 @@ Any other static server works too, e.g. `python3 -m http.server` or `npx serve`.
 | --- | --- |
 | `index.html` | The whole app — markup, styles, and JavaScript in one file |
 | `data/practices.json` | All playbook content (the only thing you edit to change practices) |
+| `details/` | Long-form practice pages, plus the writing structure and a worked example |
 | `assets/` | Static assets (Red Hat logo) |
 | `server.py` | Optional dev server with correct MIME types and no caching |
 
@@ -66,6 +67,16 @@ Areas and their colours (defined in the `colours` map near the top of the `<scri
 | Security | `#c9190b` red |
 
 After editing the JSON, just refresh the browser — no rebuild. (The dev server sends `Cache-Control: no-store`, so you always see the latest content.)
+
+## Writing practice detail pages
+
+Long-form guides for individual practices live in `details/`, named `<practice number>-<slug>.html` (for example `details/30-multi-tenancy.html`). A practice card links to its page when the practice's `details_link` field is set in `data/practices.json`.
+
+When adding a new page:
+
+- Follow the heading structure in [`details/practice-detail-structure.md`](details/practice-detail-structure.md) — it defines each section and what it should cover, from *What it is* through *Related practices*.
+- [`details/Example-30-multi-tenancy-new.md`](details/Example-30-multi-tenancy-new.md) is a working example, written for practice 30.
+- Reuse the same header as the index (red topbar, sticky white header, brand linking to `../index.html`) so every page shares the same navigation, and give the page a way back to the playbook.
 
 ## Using the site
 
